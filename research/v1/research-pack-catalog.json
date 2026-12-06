@@ -29,6 +29,35 @@
         "hillshade": "\u00a9 Commonwealth of Australia (Geoscience Australia) \u00b7 northwest-lit hillshade derived from SRTM DEM",
         "watercourses": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 and AusHydro contributors \u00b7 Surface Hydrology Regional (83107)"
       }
+    },
+    {
+      "id": "southern-goldfields",
+      "version": "2026-12-06.004",
+      "title": "Southern Goldfields",
+      "filename": "southern-goldfields.ggresearch",
+      "bytes": 16112640,
+      "sha256": "06329d5e4e8646e2107b3f0ce09fe0d1412adcfff6807cf3482d833ba358a672",
+      "bounds": [
+        119.0,
+        -33.0,
+        122.85,
+        -31.0
+      ],
+      "counts": {
+        "bedrock": 473,
+        "surface": 473,
+        "magnetics": 128,
+        "hillshade": 465,
+        "watercourses": 423
+      },
+      "licence": "CC BY 4.0",
+      "attribution": {
+        "bedrock": "\u00a9 State of Western Australia (DMPE) 2026 \u00b7 GSWA interpreted bedrock 1:500 000 \u00b7 Data and Software Centre",
+        "surface": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 \u00b7 Surface Geology of Australia 1:1 000 000",
+        "magnetics": "\u00a9 State of Western Australia (GSWA) \u00b7 Brett JW 2023, 40 m magnetic RTP merged grid of WA, 2023 version 1 (DMIRS-100)",
+        "hillshade": "\u00a9 Commonwealth of Australia (Geoscience Australia) \u00b7 northwest-lit hillshade derived from SRTM DEM",
+        "watercourses": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 and AusHydro contributors \u00b7 Surface Hydrology Regional (83107)"
+      }
     }
   ]
 }
