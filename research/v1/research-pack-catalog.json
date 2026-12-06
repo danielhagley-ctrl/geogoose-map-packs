@@ -1,0 +1,92 @@
+{
+  "schema": "geogoose-research-catalog-v1",
+  "packs": [
+    {
+      "id": "kalgoorlie",
+      "version": "2026-12-06.002",
+      "filename": "kalgoorlie.ggresearch",
+      "title": "Kalgoorlie",
+      "bytes": 3391488,
+      "sha256": "864fd1ccc176b8d14dd989fc95648269f2c2b7ad6fc8d47e4da9bfb4dd7ee6ef",
+      "bounds": [
+        121.3,
+        -30.9,
+        121.6,
+        -30.6
+      ],
+      "counts": {
+        "bedrock": 24,
+        "surface": 24,
+        "magnetics": 24,
+        "watercourses": 74,
+        "hillshade": 24
+      },
+      "licence": "CC BY 4.0",
+      "attribution": {
+        "bedrock": "\u00a9 State of Western Australia (DMPE) 2026 \u00b7 GSWA interpreted bedrock 1:500 000 \u00b7 Data and Software Centre",
+        "surface": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 \u00b7 Surface Geology of Australia 1:1 000 000",
+        "magnetics": "\u00a9 State of Western Australia (GSWA) \u00b7 Brett JW 2023, 40 m magnetic RTP merged grid of WA, 2023 version 1 (DMIRS-100)",
+        "watercourses": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 and AusHydro contributors \u00b7 Surface Hydrology Regional (83107)",
+        "hillshade": "\u00a9 Commonwealth of Australia (Geoscience Australia) \u00b7 multidirectional hillshade derived from SRTM DEM"
+      }
+    },
+    {
+      "id": "leonora",
+      "version": "2026-12-06.002",
+      "filename": "leonora.ggresearch",
+      "title": "Leonora",
+      "bytes": 3686400,
+      "sha256": "28b77ee8000eceddb5bc2c07308dab655b72d6af1581f708fb5611f003e9e69d",
+      "bounds": [
+        121.18,
+        -29.04,
+        121.48,
+        -28.74
+      ],
+      "counts": {
+        "bedrock": 40,
+        "surface": 40,
+        "magnetics": 40,
+        "watercourses": 103,
+        "hillshade": 40
+      },
+      "licence": "CC BY 4.0",
+      "attribution": {
+        "bedrock": "\u00a9 State of Western Australia (DMPE) 2026 \u00b7 GSWA interpreted bedrock 1:500 000 \u00b7 Data and Software Centre",
+        "surface": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 \u00b7 Surface Geology of Australia 1:1 000 000",
+        "magnetics": "\u00a9 State of Western Australia (GSWA) \u00b7 Brett JW 2023, 40 m magnetic RTP merged grid of WA, 2023 version 1 (DMIRS-100)",
+        "watercourses": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 and AusHydro contributors \u00b7 Surface Hydrology Regional (83107)",
+        "hillshade": "\u00a9 Commonwealth of Australia (Geoscience Australia) \u00b7 multidirectional hillshade derived from SRTM DEM"
+      }
+    },
+    {
+      "id": "menzies",
+      "version": "2026-12-06.002",
+      "filename": "menzies.ggresearch",
+      "title": "Menzies",
+      "bytes": 3371008,
+      "sha256": "cb4dccaaf5e57c9d252557a22094930999eb55b7f212727422d70d7086da288c",
+      "bounds": [
+        120.88,
+        -29.84,
+        121.18,
+        -29.54
+      ],
+      "counts": {
+        "bedrock": 26,
+        "surface": 26,
+        "magnetics": 26,
+        "watercourses": 63,
+        "hillshade": 26
+      },
+      "licence": "CC BY 4.0",
+      "attribution": {
+        "bedrock": "\u00a9 State of Western Australia (DMPE) 2026 \u00b7 GSWA interpreted bedrock 1:500 000 \u00b7 Data and Software Centre",
+        "surface": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 \u00b7 Surface Geology of Australia 1:1 000 000",
+        "magnetics": "\u00a9 State of Western Australia (GSWA) \u00b7 Brett JW 2023, 40 m magnetic RTP merged grid of WA, 2023 version 1 (DMIRS-100)",
+        "watercourses": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 and AusHydro contributors \u00b7 Surface Hydrology Regional (83107)",
+        "hillshade": "\u00a9 Commonwealth of Australia (Geoscience Australia) \u00b7 multidirectional hillshade derived from SRTM DEM"
+      }
+    }
+  ]
+}
