@@ -1,0 +1,47 @@
+name: Publish Southern Goldfields research pack
+on:
+  push:
+    branches: [publish/southern-goldfields-v004]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and publish the additional region
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          cat staging/southern-goldfields/part-* > "$tmp/southern-goldfields.ggresearch"
+          cp staging/southern-goldfields/region-catalogue.json "$tmp/"
+          cp staging/southern-goldfields/README.md "$tmp/root-readme.md"
+          cp -r staging/southern-goldfields/southern "$tmp/"
+          git fetch origin main
+          git checkout --detach FETCH_HEAD
+          python3 - "$tmp" <<'PY'
+          import hashlib, json, pathlib, sqlite3, sys
+          root = pathlib.Path(sys.argv[1])
+          pack = root / 'southern-goldfields.ggresearch'
+          item, = json.loads((root / 'region-catalogue.json').read_text())['packs']
+          assert item['id'] == 'southern-goldfields' and item['filename'] == pack.name
+          assert pack.stat().st_size == item['bytes']
+          assert hashlib.sha256(pack.read_bytes()).hexdigest() == item['sha256']
+          with sqlite3.connect(pack) as db:
+              assert db.execute('pragma quick_check').fetchone() == ('ok',)
+              assert dict(db.execute('select layer,count(*) from tiles group by layer')) == item['counts']
+          catalogue_path = pathlib.Path('research/v1/research-pack-catalog.json')
+          catalogue = json.loads(catalogue_path.read_text())
+          assert catalogue['schema'] == 'geogoose-research-catalog-v1'
+          assert not any(i['id'] == item['id'] for i in catalogue['packs'])
+          catalogue['packs'].append(item)
+          catalogue_path.write_text(json.dumps(catalogue, indent=2) + '\n')
+          PY
+          cp "$tmp/southern-goldfields.ggresearch" research/v1/
+          cp "$tmp/root-readme.md" research/v1/README.md
+          cp -r "$tmp/southern" research/v1/
+          git add research/v1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add Southern Goldfields to the regional research pack catalogue'
+          git push origin HEAD:main
