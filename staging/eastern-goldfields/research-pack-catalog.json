@@ -1,0 +1,34 @@
+{
+  "schema": "geogoose-research-catalog-v1",
+  "packs": [
+    {
+      "id": "eastern-goldfields",
+      "version": "2026-12-06.003",
+      "title": "Eastern Goldfields",
+      "filename": "eastern-goldfields.ggresearch",
+      "bytes": 20534272,
+      "sha256": "e11702ee5d0bc3e5eba78c3d16bb77860790b505c6a7b33e44481de9aee7bb79",
+      "bounds": [
+        120.1,
+        -31.85,
+        122.85,
+        -28.2
+      ],
+      "counts": {
+        "bedrock": 564,
+        "surface": 564,
+        "magnetics": 164,
+        "hillshade": 564,
+        "watercourses": 541
+      },
+      "licence": "CC BY 4.0",
+      "attribution": {
+        "bedrock": "\u00a9 State of Western Australia (DMPE) 2026 \u00b7 GSWA interpreted bedrock 1:500 000 \u00b7 Data and Software Centre",
+        "surface": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 \u00b7 Surface Geology of Australia 1:1 000 000",
+        "magnetics": "\u00a9 State of Western Australia (GSWA) \u00b7 Brett JW 2023, 40 m magnetic RTP merged grid of WA, 2023 version 1 (DMIRS-100)",
+        "hillshade": "\u00a9 Commonwealth of Australia (Geoscience Australia) \u00b7 northwest-lit hillshade derived from SRTM DEM",
+        "watercourses": "\u00a9 Commonwealth of Australia (Geoscience Australia) 2016 and AusHydro contributors \u00b7 Surface Hydrology Regional (83107)"
+      }
+    }
+  ]
+}

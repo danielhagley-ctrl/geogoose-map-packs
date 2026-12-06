@@ -1,0 +1,40 @@
+name: Publish Eastern Goldfields research pack
+on:
+  push:
+    branches: [publish/eastern-goldfields-v003]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify, assemble and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$(mktemp -d)"
+          cat staging/eastern-goldfields/part-* > "$output/eastern-goldfields.ggresearch"
+          cp staging/eastern-goldfields/research-pack-catalog.json "$output/"
+          cp staging/eastern-goldfields/README.md "$output/"
+          cp -r staging/eastern-goldfields/scripts "$output/scripts"
+          python3 - "$output" <<'PY'
+          import hashlib, json, pathlib, sqlite3, sys
+          root = pathlib.Path(sys.argv[1])
+          pack = root / 'eastern-goldfields.ggresearch'
+          entry, = json.loads((root / 'research-pack-catalog.json').read_text())['packs']
+          assert pack.name == entry['filename']
+          assert pack.stat().st_size == entry['bytes']
+          assert hashlib.sha256(pack.read_bytes()).hexdigest() == entry['sha256']
+          with sqlite3.connect(pack) as db:
+              assert db.execute('pragma quick_check').fetchone() == ('ok',)
+              assert dict(db.execute('select layer,count(*) from tiles group by layer')) == entry['counts']
+          PY
+          git fetch origin main
+          git checkout --detach FETCH_HEAD
+          cp "$output/"*.ggresearch "$output/research-pack-catalog.json" "$output/README.md" research/v1/
+          cp -r "$output/scripts" research/v1/
+          git add research/v1
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish Eastern Goldfields regional research download'
+          git push origin HEAD:main
